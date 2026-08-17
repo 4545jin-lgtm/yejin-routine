@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>예진아씨의 루틴앱</title>
+<meta name="description" content="하루 한 문장 영어와 오늘의 명언으로 꾸준함을 기르는 앱">
+<meta name="theme-color" content="#f7f4ee">
+<link rel="stylesheet" href="styles.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌿</text></svg>">
+</head>
+<body>
+
+<header class="app-header">
+  <div class="header-inner">
+    <h1 class="app-title">예진아씨의 루틴앱</h1>
+    <p class="today-date" id="todayDate">—</p>
+  </div>
+</header>
+
+<nav class="tabs" role="tablist" aria-label="화면 선택">
+  <button class="tab is-active" role="tab" aria-selected="true" data-view="today">오늘</button>
+  <button class="tab" role="tab" aria-selected="false" data-view="record">기록</button>
+  <button class="tab" role="tab" aria-selected="false" data-view="settings">설정</button>
+</nav>
+
+<main class="wrap">
+
+  <!-- ── 오늘 ───────────────────────────────────────────── -->
+  <section class="view" id="view-today">
+
+    <p class="streak-line" id="streakLine">오늘의 루틴을 시작해 보세요</p>
+
+    <p class="warn-note" id="storageWarn" hidden>
+      이 화면에서는 기록이 저장되지 않아요. 창을 닫으면 체크가 사라집니다.
+      매일 쌓아 가려면 앱 파일을 직접 열어서 쓰세요.
+    </p>
+
+    <!-- 루틴 1 : 오늘의 영어 한 문장 -->
+    <article class="card" aria-labelledby="h-sentence">
+      <div class="card-head">
+        <h2 class="card-title" id="h-sentence">오늘의 영어 한 문장</h2>
+        <span class="level-badge" id="levelBadge">Level 1</span>
+      </div>
+
+      <div class="level-bar" aria-hidden="true"><span id="levelFill"></span></div>
+      <p class="level-note" id="levelNote">—</p>
+
+      <p class="sentence-en" id="sentenceEn" lang="en">—</p>
+
+      <button class="link-btn" id="toggleKo" aria-expanded="false" aria-controls="sentenceKo">해석 보기</button>
+      <div class="reveal" id="sentenceKo" hidden>
+        <p class="sentence-ko" id="sentenceKoText">—</p>
+        <p class="sentence-tip" id="sentenceTip">—</p>
+      </div>
+
+      <div class="sound-box">
+        <label class="switch">
+          <input type="checkbox" id="soundSentence">
+          <span class="switch-track" aria-hidden="true"><span class="switch-thumb"></span></span>
+          <span class="switch-label">발음 소리 사용하기</span>
+        </label>
+        <p class="sound-hint" id="hintSentence">소리를 켜면 원어민 발음을 들을 수 있어요.</p>
+        <div class="play-row">
+          <button class="play-btn" id="playSentence" disabled>🔊 발음 듣기</button>
+          <button class="play-btn ghost" id="playSentenceSlow" disabled>🐢 천천히</button>
+        </div>
+      </div>
+
+      <label class="check-row" for="checkSentence">
+        <input type="checkbox" id="checkSentence">
+        <span class="check-box" aria-hidden="true"></span>
+        <span class="check-text">오늘 문장 공부를 마쳤어요</span>
+      </label>
+
+      <div class="praise" id="praiseSentence" hidden>
+        <p class="praise-en" id="praiseEn" lang="en">—</p>
+        <p class="praise-ko" id="praiseKo">—</p>
+        <button class="link-btn" id="playPraise" hidden>🔊 칭찬 문장 듣기</button>
+      </div>
+    </article>
+
+    <!-- 루틴 2 : 오늘의 명언 -->
+    <article class="card" aria-labelledby="h-quote">
+      <div class="card-head">
+        <h2 class="card-title" id="h-quote">오늘의 명언</h2>
+        <span class="kind-badge" id="quoteKind">—</span>
+      </div>
+
+      <blockquote class="quote-ko" id="quoteKo">—</blockquote>
+      <p class="quote-source" id="quoteSource">—</p>
+
+      <button class="link-btn" id="toggleOrigin" aria-expanded="false" aria-controls="quoteOrigin">원문 보기</button>
+      <div class="reveal" id="quoteOrigin" hidden>
+        <p class="quote-en" id="quoteEn" lang="en">—</p>
+        <button class="link-btn" id="playOrigin" hidden>🔊 원문 듣기</button>
+      </div>
+
+      <div class="sound-box">
+        <label class="switch">
+          <input type="checkbox" id="soundQuote">
+          <span class="switch-track" aria-hidden="true"><span class="switch-thumb"></span></span>
+          <span class="switch-label">명언 소리 사용하기</span>
+        </label>
+        <p class="sound-hint" id="hintQuote">소리를 켜면 명언을 한국어로 읽어 줍니다.</p>
+        <div class="play-row">
+          <button class="play-btn" id="playQuote" disabled>🔊 명언 듣기</button>
+          <button class="play-btn ghost" id="playQuoteSlow" disabled>🐢 천천히</button>
+        </div>
+      </div>
+
+      <label class="check-row" for="checkQuote">
+        <input type="checkbox" id="checkQuote">
+        <span class="check-box" aria-hidden="true"></span>
+        <span class="check-text">오늘의 명언을 읽었어요</span>
+      </label>
+
+      <div class="praise" id="praiseQuote" hidden>
+        <p class="praise-en" id="praiseQuoteEn" lang="en">—</p>
+        <p class="praise-ko" id="praiseQuoteKo">—</p>
+      </div>
+    </article>
+
+    <div class="done-banner" id="doneBanner" hidden>
+      <p class="done-title">오늘 루틴 완주 🌿</p>
+      <p class="done-sub" id="doneSub">—</p>
+    </div>
+
+  </section>
+
+  <!-- ── 기록 ───────────────────────────────────────────── -->
+  <section class="view" id="view-record" hidden>
+    <article class="card">
+      <h2 class="card-title">지금까지의 나</h2>
+      <div class="stat-grid">
+        <div class="stat"><b id="statStreak">0</b><span>연속 완주</span></div>
+        <div class="stat"><b id="statTotal">0</b><span>공부한 문장</span></div>
+        <div class="stat"><b id="statBest">0</b><span>최고 연속</span></div>
+        <div class="stat"><b id="statLevel">1</b><span>현재 레벨</span></div>
+      </div>
+    </article>
+
+    <article class="card">
+      <div class="card-head">
+        <h2 class="card-title" id="calTitle">이번 달</h2>
+        <div class="cal-nav">
+          <button class="nav-btn" id="calPrev" aria-label="이전 달">‹</button>
+          <button class="nav-btn" id="calNext" aria-label="다음 달">›</button>
+        </div>
+      </div>
+      <div class="cal-head" aria-hidden="true">
+        <span>일</span><span>월</span><span>화</span><span>수</span><span>목</span><span>금</span><span>토</span>
+      </div>
+      <div class="cal-grid" id="calGrid"></div>
+      <p class="cal-legend"><i class="dot full"></i> 둘 다 완료 &nbsp; <i class="dot half"></i> 하나만 완료</p>
+    </article>
+
+    <article class="card">
+      <h2 class="card-title">공부한 문장 다시 보기</h2>
+      <ul class="history-list" id="historyList"></ul>
+      <p class="empty-note" id="historyEmpty">아직 기록이 없어요. 오늘 첫 문장을 시작해 보세요.</p>
+    </article>
+  </section>
+
+  <!-- ── 설정 ───────────────────────────────────────────── -->
+  <section class="view" id="view-settings" hidden>
+    <article class="card">
+      <h2 class="card-title">소리 설정</h2>
+      <p class="setting-note">소리는 항상 버튼을 눌렀을 때만 납니다. 저절로 재생되지 않아요.</p>
+
+      <label class="field">
+        <span class="field-label">읽는 속도</span>
+        <select id="rateSelect">
+          <option value="1">보통</option>
+          <option value="0.8">조금 느리게</option>
+          <option value="0.65">아주 느리게</option>
+        </select>
+      </label>
+
+      <label class="field">
+        <span class="field-label">영어 목소리</span>
+        <select id="voiceSelect"><option value="">자동 선택</option></select>
+      </label>
+
+      <p class="setting-note" id="speechSupport"></p>
+    </article>
+
+    <article class="card">
+      <h2 class="card-title">학습 설정</h2>
+      <label class="switch block">
+        <input type="checkbox" id="autoKo">
+        <span class="switch-track" aria-hidden="true"><span class="switch-thumb"></span></span>
+        <span class="switch-label">해석을 처음부터 보여주기</span>
+      </label>
+      <label class="field">
+        <span class="field-label">글자 크기</span>
+        <select id="fontSelect">
+          <option value="1">보통</option>
+          <option value="1.12">크게</option>
+          <option value="1.25">아주 크게</option>
+        </select>
+      </label>
+      <label class="field">
+        <span class="field-label">레벨 직접 고르기</span>
+        <select id="levelSelect"></select>
+      </label>
+      <p class="setting-note">레벨을 바꾸면 그 레벨의 처음 문장부터 다시 시작합니다. 기록은 지워지지 않아요.</p>
+    </article>
+
+    <article class="card">
+      <h2 class="card-title">기록 관리</h2>
+      <p class="setting-note">기록은 이 브라우저 안에만 저장됩니다. 로그인은 필요 없어요.</p>
+      <div class="play-row">
+        <button class="play-btn ghost" id="exportBtn">기록 내려받기</button>
+        <button class="play-btn danger" id="resetBtn">전체 초기화</button>
+      </div>
+    </article>
+
+    <p class="foot-note">예진아씨의 루틴앱 · 하루 한 문장, 하루 한 문장의 지혜</p>
+  </section>
+
+</main>
+
+<div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
