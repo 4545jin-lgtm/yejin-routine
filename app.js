@@ -90,21 +90,49 @@ const speech = {
     return this.voices.find(v => v.lang === 'en-US') || this.voices[0];
   },
   speak(text, { rate = 1, button = null, lang = 'en-US' } = {}) {
-    if (!this.ok) { toast('이 브라우저는 소리 읽기를 지원하지 않아요.'); return; }
-    speechSynthesis.cancel();
-    document.querySelectorAll('.is-speaking').forEach(b => b.classList.remove('is-speaking'));
+    if (!this.ok) { toast('이 브라우저는 소리 읽기를 지원하지 않아요. 크롬이나 엣지에서 열어 보세요.'); return; }
+    // 크롬에서는 재생 중이 아닐 때 cancel()을 부르면 다음 소리가 먹통이 되는 일이 있다
+    if (speechSynthesis.speaking || speechSynthesis.pending) speechSynthesis.cancel();
+    document.querySelectorAll('.is-speaking').forEach(b => {
+      b.classList.remove('is-speaking');
+      if (b.dataset.label) b.textContent = b.dataset.label;
+    });
+
     const u = new SpeechSynthesisUtterance(text);
     u.lang = lang;
     u.rate = rate;
     u.pitch = 1;
     const v = this.pick(lang);
     if (v) { u.voice = v; u.lang = v.lang; }
-    if (button) {
-      button.classList.add('is-speaking');
-      const done = () => button.classList.remove('is-speaking');
-      u.onend = done; u.onerror = done;
-    }
+
+    if (button && !button.dataset.label) button.dataset.label = button.textContent;
+    const restore = () => {
+      if (!button) return;
+      button.classList.remove('is-speaking');
+      button.textContent = button.dataset.label;
+    };
+
+    let started = false;
+    u.onstart = () => {
+      started = true;
+      if (button) { button.classList.add('is-speaking'); button.textContent = '🔊 읽는 중…'; }
+    };
+    u.onend = restore;
+    u.onerror = e => {
+      restore();
+      toast(`소리를 재생하지 못했어요${e && e.error ? ` (${e.error})` : ''}. 볼륨을 확인해 주세요.`);
+    };
+
+    // 아무 일도 일어나지 않으면 잠자코 있지 말고 이유를 알려 준다
+    setTimeout(() => {
+      if (!started && !speechSynthesis.speaking) {
+        restore();
+        toast('소리가 시작되지 않았어요. 컴퓨터 볼륨과 탭 음소거를 확인해 주세요.');
+      }
+    }, 2500);
+
     speechSynthesis.speak(u);
+    setTimeout(() => { if (speechSynthesis.paused) speechSynthesis.resume(); }, 120);
   },
   stop() { if (this.ok) speechSynthesis.cancel(); }
 };
@@ -231,20 +259,33 @@ function syncSoundUI() {
   $('soundSentence').checked = st.sound.sentence;
   $('soundQuote').checked = st.sound.quote;
 
+  // 버튼을 꺼진 채로 두면 눌러도 아무 일이 없어 답답하다.
+  // 대신 '무음' 표시를 하고, 누르면 무엇을 해야 하는지 알려 준다.
   const setBtns = (on, ids, hintId, what) => {
-    ids.forEach(id => { $(id).disabled = !on; });
+    ids.forEach(id => {
+      const b = $(id);
+      b.disabled = false;
+      b.classList.toggle('is-muted', !on);
+      b.setAttribute('aria-disabled', String(!on));
+    });
     $(hintId).textContent = on
       ? `버튼을 누를 때만 소리가 납니다. ${what}`
-      : '지금은 무음이에요. 스위치를 켜면 소리를 들을 수 있어요.';
+      : '지금은 무음이에요. 위 스위치를 켜야 소리가 납니다.';
   };
   setBtns(st.sound.sentence, ['playSentence', 'playSentenceSlow'], 'hintSentence', '주변이 조용하면 꺼 두세요.');
   setBtns(st.sound.quote, ['playQuote', 'playQuoteSlow'], 'hintQuote',
     speech.korean.length ? '한국어로 읽어 줍니다.' : '이 컴퓨터에 한국어 목소리가 없어 어색하게 들릴 수 있어요.');
 
   if (!st.sound.sentence || !$('checkSentence').checked) $('playPraise').hidden = true;
-  if (!speech.ok) {
-    ['playSentence', 'playSentenceSlow', 'playQuote', 'playQuoteSlow'].forEach(id => { $(id).disabled = true; });
-  }
+}
+
+/* 소리가 꺼져 있으면 재생 대신 안내를 띄운다 */
+function guardSound(kind) {
+  if (store.state.sound[kind]) return true;
+  toast(kind === 'sentence'
+    ? "‘발음 소리 사용하기’ 스위치를 먼저 켜 주세요."
+    : "‘명언 소리 사용하기’ 스위치를 먼저 켜 주세요.");
+  return false;
 }
 
 /* ── 기록 계산 ────────────────────────────────────── */
@@ -418,18 +459,26 @@ function bind() {
 
   // 듣기 버튼
   const rate = () => Number(store.state.rate) || 1;
-  $('playSentence').addEventListener('click', e =>
-    speech.speak($('sentenceEn').textContent, { rate: rate(), button: e.currentTarget }));
-  $('playSentenceSlow').addEventListener('click', e =>
-    speech.speak($('sentenceEn').textContent, { rate: Math.max(0.5, rate() * 0.65), button: e.currentTarget }));
+  $('playSentence').addEventListener('click', e => {
+    if (!guardSound('sentence')) return;
+    speech.speak($('sentenceEn').textContent, { rate: rate(), button: e.currentTarget });
+  });
+  $('playSentenceSlow').addEventListener('click', e => {
+    if (!guardSound('sentence')) return;
+    speech.speak($('sentenceEn').textContent, { rate: Math.max(0.5, rate() * 0.65), button: e.currentTarget });
+  });
   const quoteLine = () => {
     const q = pickByDay(QUOTES, today);
     return `${q.ko} ${q.src.replace(/,/g, ' ')}`;   // 명언과 출처를 이어서 읽어 준다
   };
-  $('playQuote').addEventListener('click', e =>
-    speech.speak(quoteLine(), { rate: rate(), button: e.currentTarget, lang: 'ko-KR' }));
-  $('playQuoteSlow').addEventListener('click', e =>
-    speech.speak(quoteLine(), { rate: Math.max(0.5, rate() * 0.7), button: e.currentTarget, lang: 'ko-KR' }));
+  $('playQuote').addEventListener('click', e => {
+    if (!guardSound('quote')) return;
+    speech.speak(quoteLine(), { rate: rate(), button: e.currentTarget, lang: 'ko-KR' });
+  });
+  $('playQuoteSlow').addEventListener('click', e => {
+    if (!guardSound('quote')) return;
+    speech.speak(quoteLine(), { rate: Math.max(0.5, rate() * 0.7), button: e.currentTarget, lang: 'ko-KR' });
+  });
   $('playOrigin').addEventListener('click', e =>
     speech.speak(pickByDay(QUOTES, today).en, { rate: rate(), button: e.currentTarget, lang: 'en-US' }));
   $('toggleOrigin').addEventListener('click', () => {
@@ -498,6 +547,32 @@ function bind() {
     renderToday();
     toast(`Level ${lv}의 첫 문장부터 시작해요.`);
   });
+
+  // 소리 시험 — 스위치와 상관없이 재생해 보고 결과를 글로 알려 준다
+  const runTest = (text, lang) => {
+    const el = $('testResult');
+    if (!speech.ok) { el.textContent = '이 브라우저는 소리 읽기를 지원하지 않아요. 크롬이나 엣지에서 열어 보세요.'; return; }
+    const voice = speech.pick(lang);
+    el.textContent = `${voice ? voice.name : '기본'} 목소리로 재생을 시작합니다…`;
+    if (speechSynthesis.speaking || speechSynthesis.pending) speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(text);
+    u.lang = lang;
+    u.rate = Number(store.state.rate) || 1;
+    if (voice) { u.voice = voice; u.lang = voice.lang; }
+    let started = false;
+    u.onstart = () => { started = true; el.textContent = '소리가 나오고 있어요. 안 들리면 기기 볼륨을 올려 보세요.'; };
+    u.onend = () => { if (started) el.textContent = '소리 재생을 마쳤습니다. 잘 들렸다면 정상이에요.'; };
+    u.onerror = e => { el.textContent = `재생에 실패했어요${e && e.error ? ` (${e.error})` : ''}. 브라우저 소리 권한을 확인해 주세요.`; };
+    setTimeout(() => {
+      if (!started && !speechSynthesis.speaking) {
+        el.textContent = '재생이 시작되지 않았어요. 탭 음소거(주소창의 스피커 표시)와 기기 볼륨을 확인해 주세요.';
+      }
+    }, 2500);
+    speechSynthesis.speak(u);
+    setTimeout(() => { if (speechSynthesis.paused) speechSynthesis.resume(); }, 120);
+  };
+  $('testSoundKo').addEventListener('click', () => runTest('안녕하세요. 소리가 잘 들리시나요?', 'ko-KR'));
+  $('testSoundEn').addEventListener('click', () => runTest('Hello. Can you hear me clearly?', 'en-US'));
 
   $('calPrev').addEventListener('click', () => { calCursor.setMonth(calCursor.getMonth() - 1); renderRecord(); });
   $('calNext').addEventListener('click', () => { calCursor.setMonth(calCursor.getMonth() + 1); renderRecord(); });

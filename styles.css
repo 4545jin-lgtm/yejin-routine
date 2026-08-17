@@ -299,6 +299,11 @@ body {
 }
 .play-btn:hover:not(:disabled) { filter: brightness(1.06); }
 .play-btn:disabled { opacity: .38; cursor: not-allowed; }
+.play-btn.is-muted {
+  background: var(--input-bg);
+  border-color: var(--line);
+  color: var(--ink-faint);
+}
 .play-btn.ghost {
   background: var(--input-bg);
   border-color: var(--line);

@@ -5,7 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>예진아씨의 루틴앱</title>
 <meta name="description" content="하루 한 문장 영어와 오늘의 명언으로 꾸준함을 기르는 앱">
-<meta name="theme-color" content="#f7f4ee">
+<meta name="theme-color" content="#f7f4ee" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#221f1d" media="(prefers-color-scheme: dark)">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="루틴앱">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
 <style>
 /* 예진아씨의 루틴앱 — 부드럽고 단순한 스타일 */
 
@@ -308,6 +313,11 @@ body {
 }
 .play-btn:hover:not(:disabled) { filter: brightness(1.06); }
 .play-btn:disabled { opacity: .38; cursor: not-allowed; }
+.play-btn.is-muted {
+  background: var(--input-bg);
+  border-color: var(--line);
+  color: var(--ink-faint);
+}
 .play-btn.ghost {
   background: var(--input-bg);
   border-color: var(--line);
@@ -560,7 +570,8 @@ body {
 }
 
 </style>
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌿</text></svg>">
+<link rel="icon" type="image/png" sizes="32x32" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAAAXNSR0IArs4c6QAAAARnQU1BAACxjwv8YQUAAAAJcEhZcwAADsMAAA7DAcdvqGQAAAQdSURBVFhHpZdbbxNHGIb3spe97E/IZX4CP6OXtLQNkEBsk9hxjD1jb9brtXdjEuI4trNxTLb0IHKoQOImVZvQiJaCBG1RpR5AjVoQVCUQJFtA4atm1uOsZ2e8jrrSK/vu+Z5352AriuTRPjYHdMc8qq9YWF8p0GgNFgOrdRbdja3jtK25qWkY1VQ3FRWjauYoqqJBnuF7UB29ZVy0dMOxWjnHAhJ9xaTJXiiA1sjTTC0bMFXPgUqypEOGxM5CelGjwbUpGlRVIUVSyUCykoGzC2lILKQ/QXPoHZ6t5J3ioOFM/2y0wTkPmMEpeNlwwQxuZ31wAqbwNpjB6QBlDJPzqYeJMjrSgVNzx7zP4FJrBj+EddIDduEI4qUUTJSSe2OsidyKVZZZCysPsPZWfmCNOnA6wFwSYufPXqX2Ocdqea2FlS/pPvhhrDvmc0kGh+hsApS8kx/kwUJrQeVB1t7KPdYdOB0g28iHpNaCyr3WXQtNABZZM/j4zCSN4u7r/q1FlQdZeytn8LFzcRqFHCpB1qLKxdvrwNpomFBdsyExj33WDH6mOAEKOc3+7/bSGwW4cu0K3P39J9h/vgfw+mUnqKL64ARMEpmOkQHIUdqfNV+56RRh5/YOvHrZ7IKSPH32N/0UWUfa8DAdwNYxD+/HenGjDq3mvg9MUlu14ds712H/+ROhNYOHrCgoaVvHh7Em8NUv13xQL/zarW36/a9Hu0LrsBWl8FFznAygYd661/YqX6oKK+fhJNu3toXWDO4OUNOwrHJ+e6UqKjx56r5bPjycpP7FstCa5HRhjEahdzZvLdleZKXzYBn81YsmJEpYaE3Ap/JnaBTyg0G20PhDxW//AtY3N2B9c9031NbNLR+cWVO4EYERIwJKspLGosr522v+84oEvkG/8/aphYzUmoBpcmF3AJE1f45f3rosgXebk1y8+qnYmsFzYRgm0UOgJMppzMNFt9f3d2/0Bd+5/Y1voXkrp3A9RHMyO0oGQFhm7b29ftv9NRD+9c0teeW5sA9+QjvtDsBbi26vB492KeSPP+/5wP/sPYbF9aXe1m04ATP48alToMRLCPNg/vaqrdnw5t/uhdZsPoMffrlD37fUWlA5ATN4e4AkllkzOFnV1P7BPSh9tgDmhXOB20tmzeBDJOoIKLHZ5ITImpzh085MB37jx++kJ1qQtbdyCldH4KN2lNj5xBHeml0glzZXu+BSa8H26mVN4Zlh+DAzDMpoEb3N/0zy3l76ckFoLaw8wJrBCZjkg/RJoP8Lxmcmv+p1Z/Nw3pqHB1kTMMkxfOI+HSAyGx+IFGMtBpe9a6G1oPIg6zYcjqGhg79nYSv6bng62urLWlA5v716WNO8h46HOnD2RMz4QMgcvy5caAHWospF1u+nhh56zf8D7RFZ6VrACtMAAAAASUVORK5CYII=">
+<link rel="apple-touch-icon" href="data:image/png;base64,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">
 </head>
 <body>
 
@@ -734,6 +745,12 @@ body {
         <span class="field-label">영어 목소리</span>
         <select id="voiceSelect"><option value="">자동 선택</option></select>
       </label>
+
+      <div class="play-row">
+        <button class="play-btn" id="testSoundKo">🔊 한국어 소리 시험</button>
+        <button class="play-btn ghost" id="testSoundEn">🔊 영어 소리 시험</button>
+      </div>
+      <p class="setting-note" id="testResult">소리가 안 나면 이 버튼으로 확인해 보세요. 스위치와 상관없이 재생됩니다.</p>
 
       <p class="setting-note" id="speechSupport"></p>
     </article>
@@ -1129,21 +1146,49 @@ const speech = {
     return this.voices.find(v => v.lang === 'en-US') || this.voices[0];
   },
   speak(text, { rate = 1, button = null, lang = 'en-US' } = {}) {
-    if (!this.ok) { toast('이 브라우저는 소리 읽기를 지원하지 않아요.'); return; }
-    speechSynthesis.cancel();
-    document.querySelectorAll('.is-speaking').forEach(b => b.classList.remove('is-speaking'));
+    if (!this.ok) { toast('이 브라우저는 소리 읽기를 지원하지 않아요. 크롬이나 엣지에서 열어 보세요.'); return; }
+    // 크롬에서는 재생 중이 아닐 때 cancel()을 부르면 다음 소리가 먹통이 되는 일이 있다
+    if (speechSynthesis.speaking || speechSynthesis.pending) speechSynthesis.cancel();
+    document.querySelectorAll('.is-speaking').forEach(b => {
+      b.classList.remove('is-speaking');
+      if (b.dataset.label) b.textContent = b.dataset.label;
+    });
+
     const u = new SpeechSynthesisUtterance(text);
     u.lang = lang;
     u.rate = rate;
     u.pitch = 1;
     const v = this.pick(lang);
     if (v) { u.voice = v; u.lang = v.lang; }
-    if (button) {
-      button.classList.add('is-speaking');
-      const done = () => button.classList.remove('is-speaking');
-      u.onend = done; u.onerror = done;
-    }
+
+    if (button && !button.dataset.label) button.dataset.label = button.textContent;
+    const restore = () => {
+      if (!button) return;
+      button.classList.remove('is-speaking');
+      button.textContent = button.dataset.label;
+    };
+
+    let started = false;
+    u.onstart = () => {
+      started = true;
+      if (button) { button.classList.add('is-speaking'); button.textContent = '🔊 읽는 중…'; }
+    };
+    u.onend = restore;
+    u.onerror = e => {
+      restore();
+      toast(`소리를 재생하지 못했어요${e && e.error ? ` (${e.error})` : ''}. 볼륨을 확인해 주세요.`);
+    };
+
+    // 아무 일도 일어나지 않으면 잠자코 있지 말고 이유를 알려 준다
+    setTimeout(() => {
+      if (!started && !speechSynthesis.speaking) {
+        restore();
+        toast('소리가 시작되지 않았어요. 컴퓨터 볼륨과 탭 음소거를 확인해 주세요.');
+      }
+    }, 2500);
+
     speechSynthesis.speak(u);
+    setTimeout(() => { if (speechSynthesis.paused) speechSynthesis.resume(); }, 120);
   },
   stop() { if (this.ok) speechSynthesis.cancel(); }
 };
@@ -1270,20 +1315,33 @@ function syncSoundUI() {
   $('soundSentence').checked = st.sound.sentence;
   $('soundQuote').checked = st.sound.quote;
 
+  // 버튼을 꺼진 채로 두면 눌러도 아무 일이 없어 답답하다.
+  // 대신 '무음' 표시를 하고, 누르면 무엇을 해야 하는지 알려 준다.
   const setBtns = (on, ids, hintId, what) => {
-    ids.forEach(id => { $(id).disabled = !on; });
+    ids.forEach(id => {
+      const b = $(id);
+      b.disabled = false;
+      b.classList.toggle('is-muted', !on);
+      b.setAttribute('aria-disabled', String(!on));
+    });
     $(hintId).textContent = on
       ? `버튼을 누를 때만 소리가 납니다. ${what}`
-      : '지금은 무음이에요. 스위치를 켜면 소리를 들을 수 있어요.';
+      : '지금은 무음이에요. 위 스위치를 켜야 소리가 납니다.';
   };
   setBtns(st.sound.sentence, ['playSentence', 'playSentenceSlow'], 'hintSentence', '주변이 조용하면 꺼 두세요.');
   setBtns(st.sound.quote, ['playQuote', 'playQuoteSlow'], 'hintQuote',
     speech.korean.length ? '한국어로 읽어 줍니다.' : '이 컴퓨터에 한국어 목소리가 없어 어색하게 들릴 수 있어요.');
 
   if (!st.sound.sentence || !$('checkSentence').checked) $('playPraise').hidden = true;
-  if (!speech.ok) {
-    ['playSentence', 'playSentenceSlow', 'playQuote', 'playQuoteSlow'].forEach(id => { $(id).disabled = true; });
-  }
+}
+
+/* 소리가 꺼져 있으면 재생 대신 안내를 띄운다 */
+function guardSound(kind) {
+  if (store.state.sound[kind]) return true;
+  toast(kind === 'sentence'
+    ? "‘발음 소리 사용하기’ 스위치를 먼저 켜 주세요."
+    : "‘명언 소리 사용하기’ 스위치를 먼저 켜 주세요.");
+  return false;
 }
 
 /* ── 기록 계산 ────────────────────────────────────── */
@@ -1457,18 +1515,26 @@ function bind() {
 
   // 듣기 버튼
   const rate = () => Number(store.state.rate) || 1;
-  $('playSentence').addEventListener('click', e =>
-    speech.speak($('sentenceEn').textContent, { rate: rate(), button: e.currentTarget }));
-  $('playSentenceSlow').addEventListener('click', e =>
-    speech.speak($('sentenceEn').textContent, { rate: Math.max(0.5, rate() * 0.65), button: e.currentTarget }));
+  $('playSentence').addEventListener('click', e => {
+    if (!guardSound('sentence')) return;
+    speech.speak($('sentenceEn').textContent, { rate: rate(), button: e.currentTarget });
+  });
+  $('playSentenceSlow').addEventListener('click', e => {
+    if (!guardSound('sentence')) return;
+    speech.speak($('sentenceEn').textContent, { rate: Math.max(0.5, rate() * 0.65), button: e.currentTarget });
+  });
   const quoteLine = () => {
     const q = pickByDay(QUOTES, today);
     return `${q.ko} ${q.src.replace(/,/g, ' ')}`;   // 명언과 출처를 이어서 읽어 준다
   };
-  $('playQuote').addEventListener('click', e =>
-    speech.speak(quoteLine(), { rate: rate(), button: e.currentTarget, lang: 'ko-KR' }));
-  $('playQuoteSlow').addEventListener('click', e =>
-    speech.speak(quoteLine(), { rate: Math.max(0.5, rate() * 0.7), button: e.currentTarget, lang: 'ko-KR' }));
+  $('playQuote').addEventListener('click', e => {
+    if (!guardSound('quote')) return;
+    speech.speak(quoteLine(), { rate: rate(), button: e.currentTarget, lang: 'ko-KR' });
+  });
+  $('playQuoteSlow').addEventListener('click', e => {
+    if (!guardSound('quote')) return;
+    speech.speak(quoteLine(), { rate: Math.max(0.5, rate() * 0.7), button: e.currentTarget, lang: 'ko-KR' });
+  });
   $('playOrigin').addEventListener('click', e =>
     speech.speak(pickByDay(QUOTES, today).en, { rate: rate(), button: e.currentTarget, lang: 'en-US' }));
   $('toggleOrigin').addEventListener('click', () => {
@@ -1537,6 +1603,32 @@ function bind() {
     renderToday();
     toast(`Level ${lv}의 첫 문장부터 시작해요.`);
   });
+
+  // 소리 시험 — 스위치와 상관없이 재생해 보고 결과를 글로 알려 준다
+  const runTest = (text, lang) => {
+    const el = $('testResult');
+    if (!speech.ok) { el.textContent = '이 브라우저는 소리 읽기를 지원하지 않아요. 크롬이나 엣지에서 열어 보세요.'; return; }
+    const voice = speech.pick(lang);
+    el.textContent = `${voice ? voice.name : '기본'} 목소리로 재생을 시작합니다…`;
+    if (speechSynthesis.speaking || speechSynthesis.pending) speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(text);
+    u.lang = lang;
+    u.rate = Number(store.state.rate) || 1;
+    if (voice) { u.voice = voice; u.lang = voice.lang; }
+    let started = false;
+    u.onstart = () => { started = true; el.textContent = '소리가 나오고 있어요. 안 들리면 기기 볼륨을 올려 보세요.'; };
+    u.onend = () => { if (started) el.textContent = '소리 재생을 마쳤습니다. 잘 들렸다면 정상이에요.'; };
+    u.onerror = e => { el.textContent = `재생에 실패했어요${e && e.error ? ` (${e.error})` : ''}. 브라우저 소리 권한을 확인해 주세요.`; };
+    setTimeout(() => {
+      if (!started && !speechSynthesis.speaking) {
+        el.textContent = '재생이 시작되지 않았어요. 탭 음소거(주소창의 스피커 표시)와 기기 볼륨을 확인해 주세요.';
+      }
+    }, 2500);
+    speechSynthesis.speak(u);
+    setTimeout(() => { if (speechSynthesis.paused) speechSynthesis.resume(); }, 120);
+  };
+  $('testSoundKo').addEventListener('click', () => runTest('안녕하세요. 소리가 잘 들리시나요?', 'ko-KR'));
+  $('testSoundEn').addEventListener('click', () => runTest('Hello. Can you hear me clearly?', 'en-US'));
 
   $('calPrev').addEventListener('click', () => { calCursor.setMonth(calCursor.getMonth() - 1); renderRecord(); });
   $('calNext').addEventListener('click', () => { calCursor.setMonth(calCursor.getMonth() + 1); renderRecord(); });
