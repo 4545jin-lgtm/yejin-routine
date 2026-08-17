@@ -614,6 +614,32 @@ renderToday();
 // 저장이 막힌 곳(미리보기 창 등)에서는 사실대로 알리고, 되지 않는 버튼은 감춘다
 $('storageWarn').hidden = store.usable;
 if (!store.usable || window.self !== window.top) $('exportBtn').hidden = true;
+
+/* 카카오톡·인스타그램 같은 앱 안의 브라우저에서 열면
+   소리(음성 합성)와 저장이 막히는 경우가 많다. 밖으로 나갈 길을 알려 준다. */
+(() => {
+  const ua = navigator.userAgent;
+  const inKakao = /KAKAOTALK/i.test(ua);
+  const inApp = inKakao || /FBAN|FBAV|FB_IAB|Instagram|Line\/|NAVER\(inapp|DaumApps|everytimeApp/i.test(ua);
+  if (!inApp) return;
+
+  $('inappNote').hidden = false;
+  $('inappNote').querySelector('.warn-title').textContent =
+    inKakao ? '카카오톡 안에서 열었어요' : '앱 안의 브라우저에서 열었어요';
+  $('openExternal').addEventListener('click', () => {
+    const url = location.href.split('#')[0];
+    if (inKakao) {
+      location.href = 'kakaotalk://web/openExternal?url=' + encodeURIComponent(url);
+      return;
+    }
+    if (/Android/i.test(ua)) {
+      location.href = 'intent://' + url.replace(/^https?:\/\//, '') +
+                      '#Intent;scheme=https;package=com.android.chrome;end';
+      return;
+    }
+    toast('오른쪽 아래 메뉴에서 ‘Safari로 열기’를 눌러 주세요.');
+  });
+})();
 if (speech.ok) {
   speech.refresh();
   speechSynthesis.addEventListener('voiceschanged', () => speech.refresh());
